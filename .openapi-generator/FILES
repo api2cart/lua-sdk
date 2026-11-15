@@ -183,6 +183,7 @@ openapiclient/model/model_response_order_abandoned_list.lua
 openapiclient/model/model_response_order_count.lua
 openapiclient/model/model_response_order_financial_status_list.lua
 openapiclient/model/model_response_order_fulfillment_status_list.lua
+openapiclient/model/model_response_order_invoice_list.lua
 openapiclient/model/model_response_order_list.lua
 openapiclient/model/model_response_order_preestimate_shipping_list.lua
 openapiclient/model/model_response_order_shipment_event_list.lua
@@ -230,7 +231,11 @@ openapiclient/model/order_calculate_shipping_rate.lua
 openapiclient/model/order_calculate_subtotal.lua
 openapiclient/model/order_calculate_tax.lua
 openapiclient/model/order_info_200_response.lua
+openapiclient/model/order_invoice.lua
 openapiclient/model/order_invoice_add.lua
+openapiclient/model/order_invoice_comment.lua
+openapiclient/model/order_invoice_item.lua
+openapiclient/model/order_invoice_totals.lua
 openapiclient/model/order_item.lua
 openapiclient/model/order_item_option.lua
 openapiclient/model/order_payment_method.lua
@@ -418,6 +423,7 @@ openapiclient/model/response_order_abandoned_list_result.lua
 openapiclient/model/response_order_count_result.lua
 openapiclient/model/response_order_financial_status_list_result.lua
 openapiclient/model/response_order_fulfillment_status_list_result.lua
+openapiclient/model/response_order_invoice_list_result.lua
 openapiclient/model/response_order_list_result.lua
 openapiclient/model/response_order_preestimate_shipping_list_result.lua
 openapiclient/model/response_order_shipment_event_list_result.lua
@@ -648,6 +654,7 @@ spec/model_response_order_abandoned_list_spec.lua
 spec/model_response_order_count_spec.lua
 spec/model_response_order_financial_status_list_spec.lua
 spec/model_response_order_fulfillment_status_list_spec.lua
+spec/model_response_order_invoice_list_spec.lua
 spec/model_response_order_list_spec.lua
 spec/model_response_order_preestimate_shipping_list_spec.lua
 spec/model_response_order_shipment_event_list_spec.lua
@@ -696,6 +703,10 @@ spec/order_calculate_subtotal_spec.lua
 spec/order_calculate_tax_spec.lua
 spec/order_info_200_response_spec.lua
 spec/order_invoice_add_spec.lua
+spec/order_invoice_comment_spec.lua
+spec/order_invoice_item_spec.lua
+spec/order_invoice_spec.lua
+spec/order_invoice_totals_spec.lua
 spec/order_item_option_spec.lua
 spec/order_item_spec.lua
 spec/order_payment_method_spec.lua
@@ -885,6 +896,7 @@ spec/response_order_abandoned_list_result_spec.lua
 spec/response_order_count_result_spec.lua
 spec/response_order_financial_status_list_result_spec.lua
 spec/response_order_fulfillment_status_list_result_spec.lua
+spec/response_order_invoice_list_result_spec.lua
 spec/response_order_list_result_spec.lua
 spec/response_order_preestimate_shipping_list_result_spec.lua
 spec/response_order_shipment_event_list_result_spec.lua

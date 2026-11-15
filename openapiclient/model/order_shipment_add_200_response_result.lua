@@ -19,9 +19,10 @@ local function cast_order_shipment_add_200_response_result(t)
 	return setmetatable(t, order_shipment_add_200_response_result_mt)
 end
 
-local function new_order_shipment_add_200_response_result(shipment_id)
+local function new_order_shipment_add_200_response_result(shipment_id, additional_fields)
 	return cast_order_shipment_add_200_response_result({
 		["shipment_id"] = shipment_id;
+		["additional_fields"] = additional_fields;
 	})
 end
 

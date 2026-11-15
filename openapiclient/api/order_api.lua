@@ -24,6 +24,7 @@ local openapiclient_model_response_order_abandoned_list = require "openapiclient
 local openapiclient_model_response_order_count = require "openapiclient.model.model_response_order_count"
 local openapiclient_model_response_order_financial_status_list = require "openapiclient.model.model_response_order_financial_status_list"
 local openapiclient_model_response_order_fulfillment_status_list = require "openapiclient.model.model_response_order_fulfillment_status_list"
+local openapiclient_model_response_order_invoice_list = require "openapiclient.model.model_response_order_invoice_list"
 local openapiclient_model_response_order_list = require "openapiclient.model.model_response_order_list"
 local openapiclient_model_response_order_preestimate_shipping_list = require "openapiclient.model.model_response_order_preestimate_shipping_list"
 local openapiclient_model_response_order_shipment_event_list = require "openapiclient.model.model_response_order_shipment_event_list"
@@ -517,6 +518,60 @@ function order_api:order_invoice_add(order_invoice_add)
 			return nil, err3
 		end
 		return openapiclient_attribute_add_200_response.cast(result), headers
+	else
+		local body, err, errno2 = stream:get_body_as_string()
+		if not body then
+			return nil, err, errno2
+		end
+		stream:shutdown()
+		-- return the error message (http body)
+		return nil, http_status, body
+	end
+end
+
+function order_api:order_invoice_list(count, page_cursor, order_ids, ids, store_id, created_from, created_to, modified_from, modified_to, response_fields)
+	local req = http_request.new_from_uri({
+		scheme = self.default_scheme;
+		host = self.host;
+		port = self.port;
+		path = string.format("%s/order.invoice.list.json?count=%s&page_cursor=%s&order_ids=%s&ids=%s&store_id=%s&created_from=%s&created_to=%s&modified_from=%s&modified_to=%s&response_fields=%s",
+			self.basePath, http_util.encodeURIComponent(count), http_util.encodeURIComponent(page_cursor), http_util.encodeURIComponent(order_ids), http_util.encodeURIComponent(ids), http_util.encodeURIComponent(store_id), http_util.encodeURIComponent(created_from), http_util.encodeURIComponent(created_to), http_util.encodeURIComponent(modified_from), http_util.encodeURIComponent(modified_to), http_util.encodeURIComponent(response_fields));
+	})
+
+	-- set HTTP verb
+	req.headers:upsert(":method", "GET")
+	-- TODO: create a function to select proper content-type
+	--local var_accept = { "application/json" }
+	req.headers:upsert("content-type", "application/json")
+
+	-- api key in headers 'x-store-key'
+	if self.api_key['x-store-key'] then
+		req.headers:upsert("StoreKeyAuth", self.api_key['x-store-key'])
+	end
+	-- api key in headers 'x-api-key'
+	if self.api_key['x-api-key'] then
+		req.headers:upsert("ApiKeyAuth", self.api_key['x-api-key'])
+	end
+
+	-- make the HTTP call
+	local headers, stream, errno = req:go()
+	if not headers then
+		return nil, stream, errno
+	end
+	local http_status = headers:get(":status")
+	if http_status:sub(1,1) == "2" then
+		local body, err, errno2 = stream:get_body_as_string()
+		-- exception when getting the HTTP body
+		if not body then
+			return nil, err, errno2
+		end
+		stream:shutdown()
+		local result, _, err3 = dkjson.decode(body)
+		-- exception when decoding the HTTP body
+		if result == nil then
+			return nil, err3
+		end
+		return openapiclient_model_response_order_invoice_list.cast(result), headers
 	else
 		local body, err, errno2 = stream:get_body_as_string()
 		if not body then

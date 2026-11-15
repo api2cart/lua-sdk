@@ -23,4 +23,11 @@ describe("order_shipment_add_200_response_result", function()
     end)
   end)
 
+  -- unit tests for the property 'additional_fields'
+  describe("property additional_fields test", function()
+    it("should work", function()
+      -- TODO assertion here: http://olivinelabs.com/busted/#asserts
+    end)
+  end)
+
 end)
