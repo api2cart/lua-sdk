@@ -835,6 +835,13 @@ describe("product_add", function()
     end)
   end)
 
+  -- unit tests for the property 'economic_operator_id'
+  describe("property economic_operator_id test", function()
+    it("should work", function()
+      -- TODO assertion here: http://olivinelabs.com/busted/#asserts
+    end)
+  end)
+
   -- unit tests for the property 'clear_cache'
   describe("property clear_cache test", function()
     it("should work", function()

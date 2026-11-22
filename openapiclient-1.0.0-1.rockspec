@@ -254,6 +254,7 @@ build = {
 		["openapiclient.model.order_info_200_response"] = "openapiclient/model/order_info_200_response.lua";
 		["openapiclient.model.order_invoice"] = "openapiclient/model/order_invoice.lua";
 		["openapiclient.model.order_invoice_add"] = "openapiclient/model/order_invoice_add.lua";
+		["openapiclient.model.order_invoice_add_items_inner"] = "openapiclient/model/order_invoice_add_items_inner.lua";
 		["openapiclient.model.order_invoice_comment"] = "openapiclient/model/order_invoice_comment.lua";
 		["openapiclient.model.order_invoice_item"] = "openapiclient/model/order_invoice_item.lua";
 		["openapiclient.model.order_invoice_totals"] = "openapiclient/model/order_invoice_totals.lua";

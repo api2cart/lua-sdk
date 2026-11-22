@@ -19,11 +19,16 @@ local function cast_order_invoice_add(t)
 	return setmetatable(t, order_invoice_add_mt)
 end
 
-local function new_order_invoice_add(order_id, shipment_id, store_id, Number_, document_type, transaction_id, total_price, tax_price, url, content, idempotency_key)
+local function new_order_invoice_add(order_id, store_id, items, comment, send_notifications, is_online, order_status, shipment_id, Number_, document_type, transaction_id, total_price, tax_price, url, content, idempotency_key)
 	return cast_order_invoice_add({
 		["order_id"] = order_id;
-		["shipment_id"] = shipment_id;
 		["store_id"] = store_id;
+		["items"] = items;
+		["comment"] = comment;
+		["send_notifications"] = send_notifications;
+		["is_online"] = is_online;
+		["order_status"] = order_status;
+		["shipment_id"] = shipment_id;
 		["number"] = Number_;
 		["document_type"] = document_type;
 		["transaction_id"] = transaction_id;
