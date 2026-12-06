@@ -19,7 +19,7 @@ local function cast_product_variant_update_batch_payload_inner(t)
 	return setmetatable(t, product_variant_update_batch_payload_inner_mt)
 end
 
-local function new_product_variant_update_batch_payload_inner(id, product_id, name, description, short_description, sku, upc, mpn, gtin, isbn, status, price, special_price, cost_price, retail_price, advanced_prices, quantity, reserve_quantity, increase_quantity, reduce_quantity, warehouse_id, manufacturer_id, weight, height, length, width, store_id, lang_id, tax_class_id, backorder_status, visible, is_default, in_stock, is_virtual, downloadable, manage_stock, is_free_shipping, seo_url, meta_title, meta_description, meta_keywords, categories_ids, stores_ids, images, product_images_ids, related_products_ids, up_sell_products_ids, cross_sell_products_ids)
+local function new_product_variant_update_batch_payload_inner(id, product_id, name, description, short_description, sku, upc, mpn, gtin, isbn, status, price, special_price, cost_price, retail_price, old_price, advanced_prices, quantity, reserve_quantity, increase_quantity, reduce_quantity, warehouse_id, manufacturer_id, weight, height, length, width, store_id, lang_id, tax_class_id, backorder_status, visible, is_default, in_stock, is_virtual, downloadable, manage_stock, is_free_shipping, seo_url, meta_title, meta_description, meta_keywords, categories_ids, stores_ids, images, product_images_ids, related_products_ids, up_sell_products_ids, cross_sell_products_ids)
 	return cast_product_variant_update_batch_payload_inner({
 		["id"] = id;
 		["product_id"] = product_id;
@@ -36,6 +36,7 @@ local function new_product_variant_update_batch_payload_inner(id, product_id, na
 		["special_price"] = special_price;
 		["cost_price"] = cost_price;
 		["retail_price"] = retail_price;
+		["old_price"] = old_price;
 		["advanced_prices"] = advanced_prices;
 		["quantity"] = quantity;
 		["reserve_quantity"] = reserve_quantity;

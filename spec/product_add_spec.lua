@@ -205,6 +205,13 @@ describe("product_add", function()
     end)
   end)
 
+  -- unit tests for the property 'advanced_prices'
+  describe("property advanced_prices test", function()
+    it("should work", function()
+      -- TODO assertion here: http://olivinelabs.com/busted/#asserts
+    end)
+  end)
+
   -- unit tests for the property 'group_prices'
   describe("property group_prices test", function()
     it("should work", function()
@@ -907,6 +914,34 @@ describe("product_add", function()
 
   -- unit tests for the property 'responsible_person_ids'
   describe("property responsible_person_ids test", function()
+    it("should work", function()
+      -- TODO assertion here: http://olivinelabs.com/busted/#asserts
+    end)
+  end)
+
+  -- unit tests for the property 'gpsr_manufacturer_type'
+  describe("property gpsr_manufacturer_type test", function()
+    it("should work", function()
+      -- TODO assertion here: http://olivinelabs.com/busted/#asserts
+    end)
+  end)
+
+  -- unit tests for the property 'gpsr_responsible_person_type'
+  describe("property gpsr_responsible_person_type test", function()
+    it("should work", function()
+      -- TODO assertion here: http://olivinelabs.com/busted/#asserts
+    end)
+  end)
+
+  -- unit tests for the property 'gpsr_serial_number'
+  describe("property gpsr_serial_number test", function()
+    it("should work", function()
+      -- TODO assertion here: http://olivinelabs.com/busted/#asserts
+    end)
+  end)
+
+  -- unit tests for the property 'gpsr_safety_warnings'
+  describe("property gpsr_safety_warnings test", function()
     it("should work", function()
       -- TODO assertion here: http://olivinelabs.com/busted/#asserts
     end)

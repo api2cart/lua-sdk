@@ -312,6 +312,7 @@ build = {
 		["openapiclient.model.product_add"] = "openapiclient/model/product_add.lua";
 		["openapiclient.model.product_add_200_response"] = "openapiclient/model/product_add_200_response.lua";
 		["openapiclient.model.product_add_200_response_result"] = "openapiclient/model/product_add_200_response_result.lua";
+		["openapiclient.model.product_add_advanced_prices_inner"] = "openapiclient/model/product_add_advanced_prices_inner.lua";
 		["openapiclient.model.product_add_batch"] = "openapiclient/model/product_add_batch.lua";
 		["openapiclient.model.product_add_batch_payload_inner"] = "openapiclient/model/product_add_batch_payload_inner.lua";
 		["openapiclient.model.product_add_batch_payload_inner_advanced_prices_inner"] = "openapiclient/model/product_add_batch_payload_inner_advanced_prices_inner.lua";

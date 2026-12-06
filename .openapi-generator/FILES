@@ -291,6 +291,7 @@ openapiclient/model/product.lua
 openapiclient/model/product_add.lua
 openapiclient/model/product_add_200_response.lua
 openapiclient/model/product_add_200_response_result.lua
+openapiclient/model/product_add_advanced_prices_inner.lua
 openapiclient/model/product_add_batch.lua
 openapiclient/model/product_add_batch_payload_inner.lua
 openapiclient/model/product_add_batch_payload_inner_advanced_prices_inner.lua
@@ -762,6 +763,7 @@ spec/plugin_list_spec.lua
 spec/plugin_spec.lua
 spec/product_add_200_response_result_spec.lua
 spec/product_add_200_response_spec.lua
+spec/product_add_advanced_prices_inner_spec.lua
 spec/product_add_batch_payload_inner_advanced_prices_inner_spec.lua
 spec/product_add_batch_payload_inner_images_inner_spec.lua
 spec/product_add_batch_payload_inner_sales_tax_spec.lua

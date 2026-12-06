@@ -121,6 +121,13 @@ describe("product_variant_update_batch_payload_inner", function()
     end)
   end)
 
+  -- unit tests for the property 'old_price'
+  describe("property old_price test", function()
+    it("should work", function()
+      -- TODO assertion here: http://olivinelabs.com/busted/#asserts
+    end)
+  end)
+
   -- unit tests for the property 'advanced_prices'
   describe("property advanced_prices test", function()
     it("should work", function()
