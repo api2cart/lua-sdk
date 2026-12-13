@@ -275,6 +275,20 @@ describe("product_variant_update_batch_payload_inner", function()
     end)
   end)
 
+  -- unit tests for the property 'min_order_quantity'
+  describe("property min_order_quantity test", function()
+    it("should work", function()
+      -- TODO assertion here: http://olivinelabs.com/busted/#asserts
+    end)
+  end)
+
+  -- unit tests for the property 'max_order_quantity'
+  describe("property max_order_quantity test", function()
+    it("should work", function()
+      -- TODO assertion here: http://olivinelabs.com/busted/#asserts
+    end)
+  end)
+
   -- unit tests for the property 'is_free_shipping'
   describe("property is_free_shipping test", function()
     it("should work", function()

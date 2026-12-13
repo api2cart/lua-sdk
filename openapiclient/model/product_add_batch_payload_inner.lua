@@ -19,7 +19,7 @@ local function cast_product_add_batch_payload_inner(t)
 	return setmetatable(t, product_add_batch_payload_inner_mt)
 end
 
-local function new_product_add_batch_payload_inner(name, description, short_description, sku, model, asin, upc, ean, gtin, mpn, isbn, barcode, price, old_price, cost_price, special_price, sprice_create, sprice_expire, avail_from, advanced_prices, fixed_cost_shipping_price, buyitnow_price, reserve_price, best_offer, quantity, manage_stock, product_type, marketplace_item_properties, specifics, is_free_shipping, taxable, status, condition, condition_description, visible, available_for_view, available_for_sale, is_virtual, in_stock, type, listing_type, listing_duration, downloadable, weight, length, width, height, weight_unit, dimensions_unit, store_id, lang_id, category_id, warehouse_id, categories_ids, related_products_ids, up_sell_products_ids, cross_sell_products_ids, stores_ids, tax_class_id, sales_tax, meta_title, meta_description, meta_keywords, search_keywords, harmonized_system_code, url, seo_url, external_product_link, manufacturer, manufacturer_id, backorder_status, images, tags, files)
+local function new_product_add_batch_payload_inner(name, description, short_description, sku, model, asin, upc, ean, gtin, mpn, isbn, barcode, price, old_price, cost_price, special_price, sprice_create, sprice_expire, avail_from, advanced_prices, fixed_cost_shipping_price, buyitnow_price, reserve_price, best_offer, quantity, manage_stock, min_order_quantity, max_order_quantity, product_type, marketplace_item_properties, specifics, is_free_shipping, taxable, status, condition, condition_description, visible, available_for_view, available_for_sale, is_virtual, in_stock, type, listing_type, listing_duration, downloadable, weight, length, width, height, weight_unit, dimensions_unit, store_id, lang_id, category_id, warehouse_id, categories_ids, related_products_ids, up_sell_products_ids, cross_sell_products_ids, stores_ids, tax_class_id, sales_tax, meta_title, meta_description, meta_keywords, search_keywords, harmonized_system_code, url, seo_url, external_product_link, manufacturer, manufacturer_id, backorder_status, images, tags, files)
 	return cast_product_add_batch_payload_inner({
 		["name"] = name;
 		["description"] = description;
@@ -47,6 +47,8 @@ local function new_product_add_batch_payload_inner(name, description, short_desc
 		["best_offer"] = best_offer;
 		["quantity"] = quantity;
 		["manage_stock"] = manage_stock;
+		["min_order_quantity"] = min_order_quantity;
+		["max_order_quantity"] = max_order_quantity;
 		["product_type"] = product_type;
 		["marketplace_item_properties"] = marketplace_item_properties;
 		["specifics"] = specifics;

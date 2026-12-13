@@ -19,7 +19,7 @@ local function cast_product_variant_add_batch_payload_inner(t)
 	return setmetatable(t, product_variant_add_batch_payload_inner_mt)
 end
 
-local function new_product_variant_add_batch_payload_inner(product_id, combination, name, description, short_description, sku, model, price, old_price, cost_price, special_price, sprice_create, sprice_expire, advanced_prices, meta_title, meta_description, meta_keywords, categories_ids, stores_ids, weight, width, height, length, weight_unit, warehouse_id, quantity, manage_stock, in_stock, store_id, lang_id, tax_class_id, backorder_status, status, visible, is_virtual, downloadable, is_default, upc, isbn, mpn, ean, barcode, available_for_sale, is_free_shipping, taxable, seo_url, manufacturer_id, harmonized_system_code, marketplace_item_properties, images, product_images_ids, related_products_ids, up_sell_products_ids, cross_sell_products_ids)
+local function new_product_variant_add_batch_payload_inner(product_id, combination, name, description, short_description, sku, model, price, old_price, cost_price, special_price, sprice_create, sprice_expire, advanced_prices, meta_title, meta_description, meta_keywords, categories_ids, stores_ids, weight, width, height, length, weight_unit, warehouse_id, quantity, manage_stock, min_order_quantity, max_order_quantity, in_stock, store_id, lang_id, tax_class_id, backorder_status, status, visible, is_virtual, downloadable, is_default, upc, isbn, mpn, ean, barcode, available_for_sale, is_free_shipping, taxable, seo_url, manufacturer_id, harmonized_system_code, marketplace_item_properties, images, product_images_ids, related_products_ids, up_sell_products_ids, cross_sell_products_ids)
 	return cast_product_variant_add_batch_payload_inner({
 		["product_id"] = product_id;
 		["combination"] = combination;
@@ -48,6 +48,8 @@ local function new_product_variant_add_batch_payload_inner(product_id, combinati
 		["warehouse_id"] = warehouse_id;
 		["quantity"] = quantity;
 		["manage_stock"] = manage_stock;
+		["min_order_quantity"] = min_order_quantity;
+		["max_order_quantity"] = max_order_quantity;
 		["in_stock"] = in_stock;
 		["store_id"] = store_id;
 		["lang_id"] = lang_id;
