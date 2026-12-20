@@ -529,6 +529,60 @@ function order_api:order_invoice_add(order_invoice_add)
 	end
 end
 
+function order_api:order_invoice_delete(id, order_id, store_id)
+	local req = http_request.new_from_uri({
+		scheme = self.default_scheme;
+		host = self.host;
+		port = self.port;
+		path = string.format("%s/order.invoice.delete.json?id=%s&order_id=%s&store_id=%s",
+			self.basePath, http_util.encodeURIComponent(id), http_util.encodeURIComponent(order_id), http_util.encodeURIComponent(store_id));
+	})
+
+	-- set HTTP verb
+	req.headers:upsert(":method", "DELETE")
+	-- TODO: create a function to select proper content-type
+	--local var_accept = { "application/json" }
+	req.headers:upsert("content-type", "application/json")
+
+	-- api key in headers 'x-store-key'
+	if self.api_key['x-store-key'] then
+		req.headers:upsert("StoreKeyAuth", self.api_key['x-store-key'])
+	end
+	-- api key in headers 'x-api-key'
+	if self.api_key['x-api-key'] then
+		req.headers:upsert("ApiKeyAuth", self.api_key['x-api-key'])
+	end
+
+	-- make the HTTP call
+	local headers, stream, errno = req:go()
+	if not headers then
+		return nil, stream, errno
+	end
+	local http_status = headers:get(":status")
+	if http_status:sub(1,1) == "2" then
+		local body, err, errno2 = stream:get_body_as_string()
+		-- exception when getting the HTTP body
+		if not body then
+			return nil, err, errno2
+		end
+		stream:shutdown()
+		local result, _, err3 = dkjson.decode(body)
+		-- exception when decoding the HTTP body
+		if result == nil then
+			return nil, err3
+		end
+		return openapiclient_attribute_value_delete_200_response.cast(result), headers
+	else
+		local body, err, errno2 = stream:get_body_as_string()
+		if not body then
+			return nil, err, errno2
+		end
+		stream:shutdown()
+		-- return the error message (http body)
+		return nil, http_status, body
+	end
+end
+
 function order_api:order_invoice_list(count, page_cursor, order_ids, ids, store_id, created_from, created_to, modified_from, modified_to, response_fields)
 	local req = http_request.new_from_uri({
 		scheme = self.default_scheme;
